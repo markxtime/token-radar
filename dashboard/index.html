@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <h1>Launch Radar</h1>
+      <p class="tag">Pre-token protocols, ranked by what a token would be worth</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<section class="method" id="method">
+  <h2>How the radar scores</h2>
+  <p>Implied value = TVL &times; (0.08 + 0.90 &times; score). Score = 0.40 &times; size
+  (log TVL, $5M to $2B) + 0.25 &times; momentum (7-day TVL change, &minus;50% to +100%)
+  + 0.20 &times; endurance (days listed with no token, capped at 3 years) + 0.15 &times; breadth
+  (chains, 1 to 6). Every protocol is scored by the same four numbers; no name is
+  special-cased, and no row is hand-picked.</p>
+  <p>The board covers all 40 protocols on the snapshot&rsquo;s watchlist, plus early finds
+  below the $50M floor that pass the same screen: no token recorded, not a wrapped, staked
+  or bridged product of a token that already trades. An implied value is this radar&rsquo;s
+  own estimate, not a price, and not a prediction that a token will be issued.</p>
+</section>
+
+<section class="controls" aria-label="Board controls">
+  <label class="field">Search
+    <input id="q" type="search" placeholder="Name or slug" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="cat"></select>
+  </label>
+  <label class="field">Chain
+    <select id="chain"></select>
+  </label>
+  <label class="field">Sort by
+    <select id="sort">
+      <option value="rank">Rank</option>
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7-day change</option>
+      <option value="age">Age</option>
+    </select>
+  </label>
+  <div class="tabs" role="tablist" aria-label="Board">
+    <button id="tab-pre" type="button" role="tab" aria-selected="true">Pre-token board</button>
+    <button id="tab-live" type="button" role="tab" aria-selected="false">Live token</button>
+  </div>
+  <p class="count" id="count"></p>
+</section>
+
+<main>
+  <div class="panel">
+    <table id="board">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Protocol</th>
+          <th scope="col">Chains</th>
+          <th scope="col" class="num">TVL</th>
+          <th scope="col" class="num">7d</th>
+          <th scope="col" class="num">Age</th>
+          <th scope="col" class="num" id="value-head">Implied value</th>
+          <th scope="col">Readiness</th>
+          <th scope="col"><span class="sr">Farm plan</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocols match these filters. <button type="button" id="clear">Clear filters</button></p>
+  </div>
+</main>
+
+<aside class="detail" id="detail" aria-label="Protocol detail" hidden>
+  <div class="detail-inner" id="detail-inner"></div>
+</aside>
+
+<footer>
+  <p>Data: DefiLlama protocols snapshot, <span id="asof"></span>. The snapshot is sealed:
+  every run of this radar reads the same bytes. Live-token rows show the market&rsquo;s own
+  market cap, never a model&rsquo;s claim.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
